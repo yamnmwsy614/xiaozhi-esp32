@@ -200,74 +200,80 @@ void OledDisplay::SetupUI_128x64() {
     lv_obj_set_style_text_font(screen, text_font, 0);
     lv_obj_set_style_text_color(screen, lv_color_black(), 0);
 
-    /* Container */
-  container_ = lv_obj_create(screen);
-    lv_obj_set_size(container_, LV_HOR_RES, LV_VER_RES);
-    lv_obj_set_flex_flow(container_, LV_FLEX_FLOW_COLUMN);
+/* Container */
+    container_ = lv_obj_create(screen);
+    lv_obj_set_size(container_, 128, 64);
     lv_obj_set_style_pad_all(container_, 0, 0);
     lv_obj_set_style_border_width(container_, 0, 0);
-    lv_obj_set_style_bg_color(container_, lv_color_black(), 0);
+    lv_obj_set_style_bg_color(container_, lv_color_white(), 0);
+    lv_obj_set_style_bg_opa(container_, LV_OPA_COVER, 0);
 
-  /* Hidden Top Bar (kept in memory to avoid null pointers) */
+    /* Hidden Top Bar */
     top_bar_ = lv_obj_create(container_);
     lv_obj_add_flag(top_bar_, LV_OBJ_FLAG_HIDDEN);
     network_label_ = lv_label_create(top_bar_);
     mute_label_ = lv_label_create(top_bar_);
     battery_label_ = lv_label_create(top_bar_);
-    /* Hidden Status Bar */
-    status_bar_ = lv_obj_create(screen);
-    lv_obj_add_flag(status_bar_, LV_OBJ_FLAG_HIDDEN);
-    notification_label_ = lv_label_create(status_bar_);
-    status_label_ = lv_label_create(status_bar_);
 
-    /* Full Screen Eyes Container (128x64) */
+    /* Eyes Area (Top 48px - Black Background) */
     content_ = lv_obj_create(container_);
     lv_obj_set_scrollbar_mode(content_, LV_SCROLLBAR_MODE_OFF);
     lv_obj_set_style_radius(content_, 0, 0);
     lv_obj_set_style_pad_all(content_, 0, 0);
     lv_obj_set_style_border_width(content_, 0, 0);
-    lv_obj_set_style_bg_color(content_, lv_color_black(), 0);
-    lv_obj_set_size(content_, LV_HOR_RES, LV_VER_RES);
-    lv_obj_set_flex_flow(content_, LV_FLEX_FLOW_ROW);
-    lv_obj_set_flex_align(content_, LV_FLEX_ALIGN_SPACE_EVENLY, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+    lv_obj_set_style_bg_color(content_, lv_color_white(), 0);
+    lv_obj_set_style_bg_opa(content_, LV_OPA_COVER, 0);
+    lv_obj_set_size(content_, 128, 48);
+    lv_obj_set_pos(content_, 0, 0);
 
-    /* Left Big Eye */
+    /* Left White Eye */
     content_left_ = lv_obj_create(content_);
-    lv_obj_set_size(content_left_, 42, 38);
-    lv_obj_set_style_radius(content_left_, 10, 0);
-    lv_obj_set_style_bg_color(content_left_, lv_color_white(), 0);
+    lv_obj_set_size(content_left_, 36, 30);
+    lv_obj_set_pos(content_left_, 18, 9);
+    lv_obj_set_style_radius(content_left_, 8, 0);
+    lv_obj_set_style_bg_color(content_left_, lv_color_black(), 0);
     lv_obj_set_style_bg_opa(content_left_, LV_OPA_COVER, 0);
     lv_obj_set_style_border_width(content_left_, 0, 0);
     lv_obj_set_scrollbar_mode(content_left_, LV_SCROLLBAR_MODE_OFF);
 
-    /* Right Big Eye */
+    /* Right White Eye */
     content_right_ = lv_obj_create(content_);
-    lv_obj_set_size(content_right_, 42, 38);
-    lv_obj_set_style_radius(content_right_, 10, 0);
-    lv_obj_set_style_bg_color(content_right_, lv_color_white(), 0);
+    lv_obj_set_size(content_right_, 36, 30);
+    lv_obj_set_pos(content_right_, 74, 9);
+    lv_obj_set_style_radius(content_right_, 8, 0);
+    lv_obj_set_style_bg_color(content_right_, lv_color_black(), 0);
     lv_obj_set_style_bg_opa(content_right_, LV_OPA_COVER, 0);
     lv_obj_set_style_border_width(content_right_, 0, 0);
     lv_obj_set_scrollbar_mode(content_right_, LV_SCROLLBAR_MODE_OFF);
 
-    /* Hidden Labels to keep compatibility */
+    /* Bottom Text Bar (Bottom 16px for WiFi & Activation Code) */
+    status_bar_ = lv_obj_create(container_);
+    lv_obj_set_size(status_bar_, 128, 16);
+    lv_obj_set_pos(status_bar_, 0, 48);
+    lv_obj_set_style_pad_all(status_bar_, 0, 0);
+    lv_obj_set_style_border_width(status_bar_, 0, 0);
+    lv_obj_set_style_bg_color(status_bar_, lv_color_white(), 0);
+    lv_obj_set_style_bg_opa(status_bar_, LV_OPA_COVER, 0);
+    lv_obj_set_scrollbar_mode(status_bar_, LV_SCROLLBAR_MODE_OFF);
+
+    status_label_ = lv_label_create(status_bar_);
+    lv_obj_set_style_text_color(status_label_, lv_color_black(), 0);
+    lv_obj_align(status_label_, LV_ALIGN_CENTER, 0, 0);
+
+    notification_label_ = lv_label_create(status_bar_);
+    lv_obj_set_style_text_color(notification_label_, lv_color_black(), 0);
+    lv_obj_align(notification_label_, LV_ALIGN_CENTER, 0, 0);
+    lv_obj_add_flag(notification_label_, LV_OBJ_FLAG_HIDDEN);
+
     emotion_label_ = lv_label_create(screen);
     lv_obj_add_flag(emotion_label_, LV_OBJ_FLAG_HIDDEN);
     chat_message_label_ = lv_label_create(screen);
     lv_obj_add_flag(chat_message_label_, LV_OBJ_FLAG_HIDDEN);
 
     low_battery_popup_ = lv_obj_create(screen);
-    lv_obj_set_scrollbar_mode(low_battery_popup_, LV_SCROLLBAR_MODE_OFF);
-    lv_obj_set_size(low_battery_popup_, LV_HOR_RES * 0.9, text_font->line_height * 2);
-    lv_obj_align(low_battery_popup_, LV_ALIGN_BOTTOM_MID, 0, 0);
-    lv_obj_set_style_bg_color(low_battery_popup_, lv_color_black(), 0);
-    lv_obj_set_style_radius(low_battery_popup_, 10, 0);
-    low_battery_label_ = lv_label_create(low_battery_popup_);
-    lv_label_set_text(low_battery_label_, Lang::Strings::BATTERY_NEED_CHARGE);
-    lv_obj_set_style_text_color(low_battery_label_, lv_color_white(), 0);
-    lv_obj_center(low_battery_label_);
     lv_obj_add_flag(low_battery_popup_, LV_OBJ_FLAG_HIDDEN);
+    low_battery_label_ = lv_label_create(low_battery_popup_);
 }
-
 void OledDisplay::SetupUI_128x32() {
     DisplayLockGuard lock(this);
 
