@@ -183,7 +183,7 @@ esp_lcd_panel_io_i2c_config_t io_config = {
                 .disable_control_phase = 0,
             },
             .scl_speed_hz = 400 * 1000,
-      
+};
         ESP_ERROR_CHECK(esp_lcd_new_panel_io_i2c(display_i2c_bus_, &io_config, &panel_io_));
 
         ESP_LOGI(TAG, "Install SSD1306 driver");
