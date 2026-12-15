@@ -12,15 +12,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build bread-compact-wifi
+      - name: Build Firmware
         run: |
           . /opt/esp/idf/export.sh
-          python3 scripts/build.py bread-compact-wifi
+          cat << 'EOF' > sdkconfig.defaults
+          CONFIG_IDF_TARGET="esp32s3"
+          CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI=y
+          CONFIG_OLED_SH1106_128X64=y
+          CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+          CONFIG_PARTITION_TABLE_CUSTOM=y
+          CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions/v2/16m.csv"
+          CONFIG_SPIRAM=y
+          CONFIG_SPIRAM_MODE_OCT=y
+          CONFIG_USE_AFE_WAKE_WORD=y
+          CONFIG_SR_WN_WN9_HIESP=y
+          EOF
+          idf.py set-target esp32s3
+          idf.py build
+          esptool.py --chip esp32s3 merge_bin -o build/merged-binary.bin @build/flash_args
 
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
         with:
           name: my-robot-firmware
-          path: |
-            build/merged-binary.bin
-            releases/*.zip
+          path: build/merged-binary.bin
