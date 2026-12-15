@@ -26,6 +26,7 @@ jobs:
           CONFIG_SPIRAM_MODE_OCT=y
           CONFIG_USE_ESP_WAKE_WORD=y
           CONFIG_SR_WN_WN9_HIESP=y
+          CONFIG_SR_MN_EN_MULTINET6_QUANT=y
           CONFIG_USE_CUSTOM_WAKE_WORD=y
           CONFIG_CUSTOM_WAKE_WORD="yamen"
           CONFIG_CUSTOM_WAKE_WORD_DISPLAY="Yamen"
@@ -42,4 +43,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: my-robot-firmware
-          path: build/merged-binary.bi
+          path: build/merged-binary.bin
