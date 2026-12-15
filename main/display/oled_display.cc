@@ -208,14 +208,12 @@ void OledDisplay::SetupUI_128x64() {
     lv_obj_set_style_border_width(container_, 0, 0);
     lv_obj_set_style_bg_color(container_, lv_color_black(), 0);
 
-    /* Hidden Top Bar (kept in memory to avoid null pointers) */
+  /* Hidden Top Bar (kept in memory to avoid null pointers) */
     top_bar_ = lv_obj_create(container_);
     lv_obj_add_flag(top_bar_, LV_OBJ_FLAG_HIDDEN);
     network_label_ = lv_label_create(top_bar_);
-    right_icons_ = lv_obj_create(top_bar_);
-    mute_label_ = lv_label_create(right_icons_);
-    battery_label_ = lv_label_create(right_icons_);
-
+    mute_label_ = lv_label_create(top_bar_);
+    battery_label_ = lv_label_create(top_bar_);
     /* Hidden Status Bar */
     status_bar_ = lv_obj_create(screen);
     lv_obj_add_flag(status_bar_, LV_OBJ_FLAG_HIDDEN);
