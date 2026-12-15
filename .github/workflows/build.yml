@@ -13,7 +13,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build bread-compact-wifi
-        run: python3 scripts/build.py bread-compact-wifi
+        run: |
+          . /opt/esp/idf/export.sh
+          python3 scripts/build.py bread-compact-wifi
 
       - name: Upload Firmware
         uses: actions/upload-artifact@v4
