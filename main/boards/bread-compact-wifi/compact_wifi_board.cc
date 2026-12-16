@@ -279,7 +279,8 @@ void InitializeSsd1306Display() {
 
         mcp.AddTool("robot.open_settings", "Show robot control panel web URL on screen",
             PropertyList(),
-            [this](const PropertyList& props) -> ReturnValue {
+           [this](const PropertyList& props) -> ReturnValue {
+                static bool started = false; if (!started) { StartWebControlServer(); started = true; }
                 std::string url = "http://" + GetRobotIP();
                 GetDisplay()->ShowNotification(url);
                 return "Control panel URL shown on screen: " + url;
@@ -297,7 +298,7 @@ public:
         InitializeSsd1306Display();
         InitializeButtons();
         InitializeTools();
-        StartWebControlServer();
+       
     }
 
     virtual AudioCodec* GetAudioCodec() override {
